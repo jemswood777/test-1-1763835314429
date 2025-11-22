@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>test - Free Recipe Inside!</title>
+    <meta name="description" content="🎁 Get this test recipe FREE - Limited time offer!">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Segoe UI', -apple-system, serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+            min-height: 100vh;
+            padding: 20px 10px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 91, 92, 0.15);
+            max-width: 600px;
+            margin: 0 auto;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Top banner */
+        .top-banner {
+            background: linear-gradient(135deg, #ff5b5c 0%, #ff7879 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+        
+        /* Limited spots banner */
+        .limited-spots {
+            background: #00bf63;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+        
+        .spots-count {
+            background: white;
+            color: #00bf63;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Header */
+        .header {
+            padding: 30px 20px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .header:hover {
+            transform: scale(1.02);
+        }
+        
+        .blog-logo {
+            width: 80px;
+            height: auto;
+            max-height: 60px;
+            margin: 0 auto 15px;
+            display: block;
+            object-fit: contain;
+        }
+        
+        .exclusive-badge {
+            display: inline-block;
+            background: #ff5b5c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .site-title {
+            font-size: 1.8em;
+            color: #333;
+            margin: 0 0 10px;
+            font-weight: 700;
+            line-height: 1.2;
+            padding: 0 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+        }
+        
+        /* Image container */
+        .image-container {
+            padding: 0 20px;
+            margin-bottom: 20px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-wrapper:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .main-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .free-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff5b5c;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(255, 91, 92, 0.3);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Countdown section */
+        .countdown-section {
+            background: linear-gradient(135deg, #fff9f9 0%, #fff);
+            padding: 25px 20px;
+            text-align: center;
+            border-top: 1px solid #ffe0e0;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .countdown-section:hover {
+            background: linear-gradient(135deg, #fff5f5 0%, #fffafa);
+        }
+        
+        .countdown-title {
+            color: #ff5b5c;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .countdown-item {
+            background: white;
+            border: 2px solid #ff5b5c;
+            border-radius: 15px;
+            padding: 15px;
+            min-width: 70px;
+            box-shadow: 0 5px 15px rgba(255, 91, 92, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .countdown-section:hover .countdown-item {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 91, 92, 0.15);
+        }
+        
+        .countdown-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff5b5c;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+        /* Benefits */
+        .benefits {
+            padding: 0 20px 20px;
+            cursor: pointer;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .benefits:hover .benefit-item {
+            background: #f5f5f5;
+            transform: translateX(5px);
+        }
+        
+        .benefit-icon {
+            width: 30px;
+            height: 30px;
+            background: #00bf63;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .benefit-text {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+        }
+        
+        /* CTA Button */
+        .button-container {
+            padding: 20px;
+            background: linear-gradient(to bottom, #fff, #fafafa);
+        }
+        
+        .action-button {
+            display: block;
+            width: 100%;
+            padding: 18px 30px;
+            background: linear-gradient(135deg, #ff5b5c 0%, #ff7879 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(255, 91, 92, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(255, 91, 92, 0.4);
+        }
+        
+        .button-text {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .button-shine {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+        
+        .button-subtext {
+            display: block;
+            font-size: 12px;
+            font-weight: normal;
+            opacity: 0.9;
+            margin-top: 5px;
+            text-transform: none;
+        }
+        
+        /* Footer urgency */
+        .footer-urgency {
+            padding: 15px;
+            text-align: center;
+            background: #fff9f9;
+            border-top: 1px solid #ffe0e0;
+        }
+        
+        .urgency-text {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .viewers {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+            padding: 5px 15px;
+            background: white;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #ff5b5c;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #00bf63;
+            border-radius: 50%;
+            animation: pulse-dot 1.5s infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 20px;
+                margin: 10px;
+            }
+            
+            .site-title {
+                font-size: 1.5em;
+            }
+            
+            .countdown-item {
+                min-width: 60px;
+                padding: 12px 8px;
+            }
+            
+            .countdown-value {
+                font-size: 24px;
+            }
+            
+            .action-button {
+                padding: 16px 20px;
+                font-size: 16px;
+            }
+            
+            .benefits {
+                padding: 0 15px 20px;
+            }
+            
+            .benefit-item {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Banner -->
+        <a href="https://kitchenquill.com/ninja-creami-review-40-percent-off/#500-recipe-categories-cookbooks" target="_blank" rel="noopener" style="text-decoration: none;">
+            <div class="top-banner">
+                🎁 EXCLUSIVE RECIPE - FREE FOR LIMITED TIME
+            </div>
+        </a>
+        
+        <!-- Limited Spots -->
+        <a href="https://kitchenquill.com/ninja-creami-review-40-percent-off/#500-recipe-categories-cookbooks" target="_blank" rel="noopener" style="text-decoration: none;">
+            <div class="limited-spots">
+                <span>⚡ Only</span>
+                <span class="spots-count" id="spots">17</span>
+                <span>spots left for FREE access!</span>
+            </div>
+        </a>
+        
+        <!-- Header -->
+        <a href="https://kitchenquill.com/ninja-creami-review-40-percent-off/#500-recipe-categories-cookbooks" target="_blank" rel="noopener" style="text-decoration: none;">
+            <div class="header">
+                
+                <div class="exclusive-badge">🌟 Trending Now</div>
+                <h1 class="site-title">test</h1>
+                <p class="subtitle">Ready in minutes • Family favorite</p>
+            </div>
+        </a>
+        
+        <!-- Image -->
+        <a href="https://kitchenquill.com/ninja-creami-review-40-percent-off/#500-recipe-categories-cookbooks" target="_blank" rel="noopener" style="text-decoration: none;">
+            <div class="image-container">
+                <div class="image-wrapper">
+                    <img src="https://raw.githubusercontent.com/jemswood777/image-hosting/main/images/1763835267921_1.png" alt="test" class="main-image">
+                    <div class="free-tag">FREE TODAY</div>
+                </div>
+            </div>
+        </a>
+        
+        <!-- Countdown -->
+        <a href="https://kitchenquill.com/ninja-creami-review-40-percent-off/#500-recipe-categories-cookbooks" target="_blank" rel="noopener" style="text-decoration: none;">
+            <div class="countdown-section">
+                <div class="countdown-title">⏰ Offer Expires In:</div>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">03</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">47</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">29</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+        
+        <!-- Benefits -->
+        <a href="https://kitchenquill.com/ninja-creami-review-40-percent-off/#500-recipe-categories-cookbooks" target="_blank" rel="noopener" style="text-decoration: none;">
+            <div class="benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-text">Complete recipe with step-by-step instructions</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-text">Secret tips from professional chefs</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-text">Printable version + shopping list included</div>
+                </div>
+            </div>
+        </a>
+        
+        <!-- CTA Button -->
+        <div class="button-container">
+            <a href="https://kitchenquill.com/ninja-creami-review-40-percent-off/#500-recipe-categories-cookbooks" target="_blank" rel="noopener" class="action-button">
+                <span class="button-shine"></span>
+                <span class="button-text">
+                    Get FULL Recipe
+                    <span class="button-subtext">No credit card required • Instant access</span>
+                </span>
+            </a>
+        </div>
+        
+        <!-- Footer Urgency -->
+        <div class="footer-urgency">
+            <div class="urgency-text">Join thousands who already got this recipe!</div>
+            <div class="viewers">
+                <span class="live-dot"></span>
+                <span id="viewing">234</span> people viewing now
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Countdown timer
+        function startCountdown() {
+            const endTime = new Date().getTime() + (3 * 60 * 60 * 1000) + (47 * 60 * 1000) + (29 * 1000);
+            
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = endTime - now;
+                
+                if (distance < 0) {
+                    // Reset countdown
+                    startCountdown();
+                    return;
+                }
+                
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+        
+        // Random viewers
+        function updateViewers() {
+            const viewers = Math.floor(Math.random() * 50) + 200;
+            document.getElementById('viewing').textContent = viewers;
+        }
+        
+        // Random spots
+        function updateSpots() {
+            const current = parseInt(document.getElementById('spots').textContent);
+            if (current > 3) {
+                document.getElementById('spots').textContent = current - 1;
+            }
+        }
+        
+        // Initialize
+        startCountdown();
+        setInterval(updateViewers, 5000);
+        setInterval(updateSpots, 30000);
+        
+        // Add urgency after 10 seconds
+        setTimeout(() => {
+            const banner = document.querySelector('.top-banner');
+            banner.style.background = 'linear-gradient(135deg, #ff5b5c 0%, #ff3333 100%)';
+            banner.textContent = '⚠️ HURRY! LIMITED SPOTS REMAINING';
+        }, 10000);
+    </script>
+</body>
+</html>
